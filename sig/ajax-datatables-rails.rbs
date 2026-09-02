@@ -1,0 +1,162 @@
+# Hand-written signatures — never regenerated.
+#
+# `rigor sig-gen` only emits a class when it can infer at least one method body,
+# so it skips the parts of this gem that carry no inferable method of their own:
+# the `ActiveRecord` subclass (a bare `include`), the `Error` exception tree, the
+# `ORM::ActiveRecord` mixin and the `VERSION` constants. Those are precisely what
+# a host application inherits from and rescues, so a consumer running a type
+# checker needs them declared or every datatable it defines fails to resolve its
+# superclass.
+#
+# Everything under sig/ajax-datatables-rails/ IS generated, by:
+#
+#   rigor sig-gen --params=observed --observe spec --write lib
+#
+# Do not declare a method here that the generated files already declare — RBS
+# rejects a duplicate declaration and the whole signature set stops loading.
+
+module AjaxDatatablesRails
+  # Entry point for host applications: `class MyDatatable < AjaxDatatablesRails::ActiveRecord`.
+  class ActiveRecord < Base
+    include AjaxDatatablesRails::ORM::ActiveRecord
+  end
+
+  class Base
+    # Set from the app's ActiveRecord configuration, or assigned by the host.
+    def self.default_db_adapter: () -> Symbol
+    def self.db_adapter: () -> Symbol?
+    def self.db_adapter=: (Symbol?) -> Symbol?
+    def self.nulls_last: () -> bool
+    def self.nulls_last=: (bool) -> bool
+
+    GLOBAL_SEARCH_DELIMITER: String
+
+    attr_reader params: untyped
+    attr_reader options: untyped
+    attr_reader datatable: AjaxDatatablesRails::Datatable::Datatable
+
+    # The DataTables server-side payload: recordsTotal / recordsFiltered / data,
+    # plus `draw` and whatever `additional_data` returns.
+    def as_json: (*untyped) -> Hash[Symbol, untyped]
+    def column_id: (String | Symbol) -> Integer?
+    def column_data: (String | Symbol) -> untyped
+  end
+
+  module ORM
+    # Mixed into AjaxDatatablesRails::ActiveRecord; overrides the three
+    # NotImplementedError stubs Base declares.
+    module ActiveRecord
+      def filter_records: (untyped) -> untyped
+      def sort_records: (untyped) -> untyped
+      def paginate_records: (untyped) -> untyped
+      def build_conditions: () -> untyped
+      def build_conditions_for_datatable: () -> untyped
+      def build_conditions_for_selected_columns: () -> untyped
+      def preserving_search: (untyped) { () -> untyped } -> untyped
+      def search_for: () -> Array[String]
+    end
+  end
+
+  module Datatable
+    # The parsed DataTables request: what the client asked for (order, search,
+    # columns, paging), read by Base and by host code.
+    class Datatable
+      attr_reader options: untyped
+
+      def orderable?: () -> bool
+      def orders: () -> Array[AjaxDatatablesRails::Datatable::SimpleOrder]
+      def order_by: (Symbol, untyped) -> AjaxDatatablesRails::Datatable::SimpleOrder?
+      def searchable?: () -> bool
+      def search: () -> AjaxDatatablesRails::Datatable::SimpleSearch
+      def columns: () -> Array[AjaxDatatablesRails::Datatable::Column]
+      def column_by: (Symbol, untyped) -> AjaxDatatablesRails::Datatable::Column?
+      def paginate?: () -> bool
+      def per_page: () -> Integer
+      def offset: () -> Integer
+      def page: () -> Integer
+      def get_param: (Symbol) -> untyped
+      def db_adapter: () -> Symbol?
+      def nulls_last: () -> bool
+    end
+
+    # One declared column, matched to one entry of the incoming `columns` param.
+    class Column
+      include AjaxDatatablesRails::Datatable::Column::Search
+      include AjaxDatatablesRails::Datatable::Column::Order
+      include AjaxDatatablesRails::Datatable::Column::DateFilter
+
+      attr_reader datatable: untyped
+      attr_reader index: untyped
+      attr_reader options: untyped
+      attr_reader column_name: Symbol?
+
+      def data: () -> untyped
+      def source: () -> String
+      def table: () -> untyped
+      def model: () -> untyped
+      # A custom field (no dot in the source) is returned verbatim as a String;
+      # a `Model.column` source yields the column name as a Symbol.
+      def field: () -> (String | Symbol)
+      def custom_field?: () -> bool
+      def formatter: () -> untyped
+      def formatted_value: (untyped) -> untyped
+
+      module Search
+        def searchable?: () -> bool
+        def searchable_field?: () -> bool
+        def cond: () -> untyped
+        def filter: () -> untyped
+        def search: () -> AjaxDatatablesRails::Datatable::SimpleSearch
+        def searched?: () -> bool
+        def search_query: () -> untyped
+        def use_regex?: () -> bool
+      end
+
+      module Order
+        def orderable?: () -> bool
+        def orderable_field?: () -> bool
+        def sort_field: () -> untyped
+        def sort_query: () -> untyped
+        def nulls_last?: () -> bool
+      end
+
+      # Two-bound date filtering, driven by the delimiter inside the search value.
+      module DateFilter
+        def delimiter: () -> String?
+        def range_start: () -> String?
+        def range_end: () -> String?
+        def empty_range_search?: () -> bool
+        def date_range_search: () -> untyped
+      end
+    end
+
+    class SimpleSearch
+      def value: () -> untyped
+      def regexp?: () -> bool
+    end
+
+    class SimpleOrder
+      def column: () -> AjaxDatatablesRails::Datatable::Column?
+      def direction: () -> String
+    end
+  end
+
+  module Error
+    class BaseError < StandardError
+    end
+
+    class InvalidSearchColumn < BaseError
+    end
+
+    class InvalidSearchCondition < BaseError
+    end
+  end
+
+  module VERSION
+    MAJOR: Integer
+    MINOR: Integer
+    TINY: Integer
+    PRE: String?
+    STRING: String
+  end
+end

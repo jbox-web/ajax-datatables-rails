@@ -1,0 +1,13 @@
+module AjaxDatatablesRails
+  class Base
+    def initialize: (untyped, ?untyped) -> void
+    def view_columns: () -> bot
+    def get_raw_records: () -> bot
+    def data: () -> bot
+    def fetch_records: () -> bot
+    def filter_records: (untyped) -> bot
+    def sort_records: (untyped) -> bot
+    def paginate_records: (untyped) -> bot
+    def additional_data: () -> {}
+  end
+end

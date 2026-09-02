@@ -1,0 +1,8 @@
+module AjaxDatatablesRails
+  module Datatable
+    class SimpleOrder
+      def initialize: (untyped, ?untyped) -> void
+      def query: (untyped) -> (String | nil)
+    end
+  end
+end

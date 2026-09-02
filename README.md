@@ -79,6 +79,13 @@ but none is implemented and none is currently being worked on.
 
 If you'd be interested in contributing to speed development, please [open an issue](https://github.com/jbox-web/ajax-datatables-rails/issues/new) and get in touch.
 
+### RBS signatures
+
+Since 1.6.0 the gem ships its RBS signatures in `sig/`, so a type checker resolves
+`class MyDatatable < AjaxDatatablesRails::ActiveRecord` and the `Datatable` / `Column` API from the
+installed gem — no hand-written stub needed on your side. Nothing to enable: RBS tooling picks up a
+gem's `sig/` directory on its own.
+
 
 ## Quick start (in 5 steps)
 

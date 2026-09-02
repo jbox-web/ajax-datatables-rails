@@ -2,6 +2,7 @@
 
 ## 1.6.0 (2025-??-??)
 
+* Ship RBS signatures in `sig/`
 * Fix `nulls_last` raising on the `oracle_enhanced` adapter (the name Rails actually reports for Oracle)
 * Add `nulls_last` support for the `sqlserver` adapter
 * Remove dead code

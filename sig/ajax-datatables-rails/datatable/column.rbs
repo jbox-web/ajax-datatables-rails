@@ -1,0 +1,12 @@
+module AjaxDatatablesRails
+  module Datatable
+    class Column
+      def initialize: (untyped, untyped, untyped) -> void
+      # Hand-corrected: sig-gen infers `(nil) -> nil` because the only assignments
+      # it observes are the restore pass of ORM::ActiveRecord#preserving_search,
+      # where the saved value is nil. The setter really takes a SimpleSearch.
+      # A regeneration without --overwrite leaves this line alone.
+      def search=: (AjaxDatatablesRails::Datatable::SimpleSearch?) -> AjaxDatatablesRails::Datatable::SimpleSearch?
+    end
+  end
+end

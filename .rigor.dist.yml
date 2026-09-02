@@ -1,0 +1,45 @@
+# .rigor.dist.yml — Rigor configuration (committed; shared).
+#
+# Rigor is NOT declared in the Gemfile on purpose: rigortype pins
+# `ruby >= 4.0, < 4.1`, while this gem supports Ruby >= 3.1 and its CI runs an
+# Appraisal matrix down to 3.1. Adding it as a development dependency would
+# break every job below Ruby 4.0. Run it from a standalone install instead:
+#
+#   gem install rigortype
+#   rigor check
+#   rigor sig-gen --params=observed --observe spec --write lib
+#
+# A developer may create a gitignored .rigor.yml to override this file locally.
+
+# NOT the gemspec floor (>= 3.1.0): Rigor parses with Prism, whose oldest
+# accepted version is 3.3.0 — `target_ruby: "3.1"` is rejected outright
+# (`configuration-error`, and `sig-gen --observe` dies on an ArgumentError).
+# 3.3 is therefore the lowest value that runs. The gap it leaves — syntax valid
+# in 3.2/3.3 but not in 3.1 — is already held by Rubocop, whose
+# `TargetRubyVersion: 3.1` fails on exactly those constructs.
+target_ruby: "3.3"
+
+# Only the shipped code. `spec/` is deliberately out of `paths` — it inflates
+# the diagnostic count without protecting anything a consumer depends on. It is
+# still read at generation time through `--observe spec`, which is what turns
+# untyped parameters into observed ones.
+paths:
+  - lib
+
+# The RBS this gem ships to its consumers. Rigor stops auto-detecting `sig/`
+# once the key is set anywhere, so it is declared explicitly.
+signature_paths:
+  - sig
+
+exclude:
+  - tmp
+  - spec/dummy
+
+# No plugins: none of the rigor-* Rails plugins are runtime dependencies here,
+# and the gem's own surface (params parsing, column objects, query building) is
+# plain Ruby. Revisit if ActiveRecord-heavy inference in orm/active_record.rb
+# proves to need rigor-activerecord.
+plugins: []
+
+cache:
+  path: .rigor/cache

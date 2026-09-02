@@ -27,3 +27,7 @@ spec/dummy/tmp/
 
 # Ignore codegraph db
 /.codegraph
+
+# Ignore local Rigor override and cache
+/.rigor.yml
+/.rigor

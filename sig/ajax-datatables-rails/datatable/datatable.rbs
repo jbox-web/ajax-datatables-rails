@@ -1,0 +1,7 @@
+module AjaxDatatablesRails
+  module Datatable
+    class Datatable
+      def initialize: (untyped) -> void
+    end
+  end
+end

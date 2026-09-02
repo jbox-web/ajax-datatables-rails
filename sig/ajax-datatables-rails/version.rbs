@@ -1,0 +1,3 @@
+module AjaxDatatablesRails
+  def self.gem_version: () -> Gem::Version
+end
