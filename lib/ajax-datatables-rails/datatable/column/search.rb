@@ -71,7 +71,7 @@ module AjaxDatatablesRails
           end
         end
 
-        # rubocop:disable Metrics/MethodLength, Metrics/AbcSize, Metrics/CyclomaticComplexity
+        # rubocop:disable-next Metrics/MethodLength, Metrics/AbcSize, Metrics/CyclomaticComplexity
         def non_regex_search
           case cond
           when Proc
@@ -94,7 +94,6 @@ module AjaxDatatablesRails
             date_range_search
           end
         end
-        # rubocop:enable Metrics/MethodLength, Metrics/AbcSize, Metrics/CyclomaticComplexity
 
         def null_value_search
           if formatted_value == NOT_NULL_VALUE

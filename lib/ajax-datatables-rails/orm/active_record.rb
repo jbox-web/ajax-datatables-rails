@@ -8,7 +8,7 @@ module AjaxDatatablesRails
         records.where(build_conditions)
       end
 
-      # rubocop:disable Style/EachWithObject, Style/SafeNavigation
+      # rubocop:disable-next Style/EachWithObject, Style/SafeNavigation
       def sort_records(records)
         sort_by = datatable.orders.inject([]) do |queries, order|
           column = order.column
@@ -17,7 +17,6 @@ module AjaxDatatablesRails
         end
         records.order(Arel.sql(sort_by.join(', ')))
       end
-      # rubocop:enable Style/EachWithObject, Style/SafeNavigation
 
       def paginate_records(records)
         records.offset(datatable.offset).limit(datatable.per_page)

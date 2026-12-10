@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# rubocop:disable Metrics/MethodLength, Layout/HashAlignment
+# rubocop:disable-next Metrics/MethodLength, Layout/HashAlignment
 def sample_params
   ActionController::Parameters.new(
     {
@@ -67,7 +67,6 @@ def sample_params
     }
   )
 end
-# rubocop:enable Metrics/MethodLength, Layout/HashAlignment
 
 def sample_params_json
   hash_params = sample_params.to_unsafe_h
