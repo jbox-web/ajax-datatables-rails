@@ -38,6 +38,7 @@ jobs:
 
   rspec:
     runs-on: ubuntu-latest
+    continue-on-error: ${{ matrix.ruby == 'head' }}
 
     env: # $BUNDLE_GEMFILE must be set at the job level, so it is set for all steps
       BUNDLE_GEMFILE: ${{ github.workspace }}/gemfiles/${{ matrix.rails }}_with_${{ matrix.adapter }}.gemfile
@@ -78,7 +79,7 @@ jobs:
           - '3.3'
           - '3.2'
           - '3.1'
-          # - 'head'
+          - 'head'
         rails:
           - rails_8.1
           - rails_8.0

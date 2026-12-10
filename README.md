@@ -11,7 +11,7 @@ It works with any DataTables version speaking that protocol (1.10.x and 2.x).**
 It's tested against :
 
 * Rails: 7.1 / 7.2 / 8.0 / 8.1
-* Ruby: 3.1 / 3.2 / 3.3 / 3.4 / 4.0 (Rails 8.0 and 8.1 require Ruby >= 3.2)
+* Ruby: 3.1 / 3.2 / 3.3 / 3.4 / 4.0 / head (Rails 8.0 and 8.1 require Ruby >= 3.2)
 * Databases: MySQL 8 / SQLite3 / Postgresql 16 / Oracle Free 23
 * Adapters: sqlite / mysql2 / postgres / postgis / oracle
 
