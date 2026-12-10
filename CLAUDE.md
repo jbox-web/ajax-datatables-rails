@@ -27,7 +27,7 @@ bin/rubocop                                        # lint (must pass in CI)
 Test against a specific Rails/adapter combo via the Appraisal gemfiles in `gemfiles/`:
 
 ```sh
-BUNDLE_GEMFILE=gemfiles/rails_8.0_with_sqlite3.gemfile DB_ADAPTER=sqlite3 bin/rspec
+BUNDLE_GEMFILE=gemfiles/rails_8.1_with_sqlite3.gemfile DB_ADAPTER=sqlite3 bin/rspec
 bundle exec appraisal install                      # regenerate gemfiles/ after editing Appraisals
 ```
 
