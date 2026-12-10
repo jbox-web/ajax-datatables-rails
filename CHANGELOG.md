@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## 1.6.0 (2025-??-??)
+## 1.6.0 (2026-12-10)
 
 * Ship RBS signatures in `sig/`
 * Fix `nulls_last` raising on the `oracle_enhanced` adapter (the name Rails actually reports for Oracle)

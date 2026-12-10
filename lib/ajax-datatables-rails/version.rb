@@ -8,7 +8,7 @@ module AjaxDatatablesRails
 
   module VERSION
     MAJOR = 1
-    MINOR = 5
+    MINOR = 6
     TINY  = 0
     PRE   = nil
 
