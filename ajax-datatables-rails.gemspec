@@ -20,13 +20,13 @@ Gem::Specification.new do |s|
     'rubygems_mfa_required' => 'true',
   }
 
-  s.required_ruby_version = '>= 3.1.0'
+  s.required_ruby_version = '>= 3.2.0'
 
   # sig/ ships the gem's RBS signatures: a consumer running a type checker
   # resolves `MyDatatable < AjaxDatatablesRails::ActiveRecord` from the installed
   # gem instead of hand-writing a stub for it.
   s.files = Dir['README.md', 'CHANGELOG.md', 'LICENSE', 'doc/**/*', 'lib/**/*.rb', 'lib/**/*.erb', 'sig/**/*.rbs']
 
-  s.add_dependency 'rails', '>= 7.1'
+  s.add_dependency 'rails', '>= 8.1'
   s.add_dependency 'zeitwerk'
 end

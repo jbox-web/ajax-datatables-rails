@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 1.7.0 (2026-??-??)
+
+* Drop support of Rails 7.1
+* Drop support of Rails 7.2
+* Drop support of Rails 8.0
+* Drop support of Ruby 3.1
+
 ## 1.6.0 (2026-12-10)
 
 * Ship RBS signatures in `sig/`
@@ -18,6 +25,8 @@
 * Add support for Rails 7.2
 * Add support for Rails 8.0
 * Add support for Ruby 3.4
+
+This is the last version to support Rails 7.1, 7.2, 8.0 and Ruby 3.1.
 
 ## 1.5.0 (2024-04-08)
 

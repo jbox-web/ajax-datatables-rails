@@ -1,8 +1,8 @@
 # .rigor.dist.yml — Rigor configuration (committed; shared).
 #
 # Rigor is NOT declared in the Gemfile on purpose: rigortype pins
-# `ruby >= 4.0, < 4.1`, while this gem supports Ruby >= 3.1 and its CI runs an
-# Appraisal matrix down to 3.1. Adding it as a development dependency would
+# `ruby >= 4.0, < 4.1`, while this gem supports Ruby >= 3.2 and its CI runs an
+# Appraisal matrix down to 3.2. Adding it as a development dependency would
 # break every job below Ruby 4.0. Run it from a standalone install instead:
 #
 #   gem install rigortype
@@ -11,12 +11,12 @@
 #
 # A developer may create a gitignored .rigor.yml to override this file locally.
 
-# NOT the gemspec floor (>= 3.1.0): Rigor parses with Prism, whose oldest
-# accepted version is 3.3.0 — `target_ruby: "3.1"` is rejected outright
+# NOT the gemspec floor (>= 3.2.0): Rigor parses with Prism, whose oldest
+# accepted version is 3.3.0 — `target_ruby: "3.2"` is rejected outright
 # (`configuration-error`, and `sig-gen --observe` dies on an ArgumentError).
 # 3.3 is therefore the lowest value that runs. The gap it leaves — syntax valid
-# in 3.2/3.3 but not in 3.1 — is already held by Rubocop, whose
-# `TargetRubyVersion: 3.1` fails on exactly those constructs.
+# in 3.3 but not in 3.2 — is already held by Rubocop, whose
+# `TargetRubyVersion: 3.2` fails on exactly those constructs.
 target_ruby: "3.3"
 
 # Only the shipped code. `spec/` is deliberately out of `paths` — it inflates

@@ -107,7 +107,7 @@ via rspec-rebound to absorb DB flakiness; locally they do not.
 - RuboCop is authoritative (config in `.rubocop.yml`): 150-char lines, table-aligned hashes,
   trailing commas on multiline literals, and the many `Layout/EmptyLines*` cops disabled — the
   codebase deliberately keeps blank lines inside class/module bodies.
-- `required_ruby_version >= 3.1`, `rails >= 7.1`. Keep changes green across the full Ruby × Rails ×
+- `required_ruby_version >= 3.2`, `rails >= 8.1`. Keep changes green across the full Ruby × Rails ×
   adapter CI matrix, not just one combination.
 - `sig/` is shipped to consumers (it is in the gemspec's `s.files`), so it is part of the public
   API: changing a signature there is as breaking as changing a method. Two halves with different
