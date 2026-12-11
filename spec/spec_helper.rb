@@ -6,7 +6,6 @@ Combustion.path = 'spec/dummy'
 Combustion.initialize! :active_record, :action_controller
 
 require 'simplecov'
-require 'simplecov_json_formatter'
 require 'rspec'
 require 'rspec/rebound'
 require 'database_cleaner'
