@@ -6,6 +6,7 @@
 * Drop support of Rails 7.2
 * Drop support of Rails 8.0
 * Drop support of Ruby 3.1
+* Freeze the version string so that a non-main Ractor can read it
 
 ## 1.6.0 (2026-12-10)
 
